@@ -42,26 +42,10 @@ If neither section exists (e.g., entry was never populated by wrap-up-day), say 
 ## Step 3 — Check for Fresh Context
 
 Supplement with quick checks:
-- Open PRs with review status: `gh pr list --repo <org>/<repo> --author @me --state open --json number,title,url,headRefName,reviewDecision,reviewRequests,latestReviews,isDraft`
-- Repeat for additional repos the user works in
-- Memory files: skim `~/.claude/projects/*/memory/MEMORY.md` for active workstreams and follow any referenced planning docs
+- **PRs:** Run the `/pr-queue` skill to get both authored and review-requested PRs with status labels.
+- **Memory:** Skim `~/.claude/projects/*/memory/MEMORY.md` for active workstreams and follow any referenced planning docs.
 
 Surface anything relevant that wasn't in the previous entry's Tomorrow section (e.g., a PR that got review comments overnight, a new blocker mentioned in memory).
-
-### Interpreting PR review status
-
-For each PR, derive a short status label from the JSON fields:
-
-| Condition | Label |
-|-----------|-------|
-| `isDraft` is true | **Draft** |
-| `reviewDecision` = `APPROVED` and `reviewRequests` is empty | **Approved — ready to merge** |
-| `reviewDecision` = `APPROVED` and `reviewRequests` has entries | **Approved (bot/partial) — awaiting review from {names}** |
-| `reviewDecision` = `REVIEW_REQUIRED` and `latestReviews` has human `CHANGES_REQUESTED` | **Changes requested by {name}** |
-| `reviewDecision` = `REVIEW_REQUIRED` and `latestReviews` has only bot reviews or is empty | **Awaiting review** |
-| `reviewDecision` = `CHANGES_REQUESTED` | **Changes requested by {name}** |
-
-Bot authors (e.g. `claude`, `chatgpt-codex-connector`) don't count as human reviews. A PR with only bot approvals and pending human `reviewRequests` should say it's awaiting human review.
 
 ## Step 4 — Present the Agenda
 
@@ -79,12 +63,8 @@ From {previous entry title} ({date}):
 ### Blocked
 - Blocker from yesterday (if any)
 
-### Open PRs
-| # | Title | Status |
-|---|-------|--------|
-| 123 | Add caching layer | Approved — ready to merge |
-| 456 | Fix auth flow | Awaiting review |
-| ... | ... | ... |
+### PRs
+(output from /pr-queue — authored PRs with status + review requests)
 
 ### Also on your radar
 - (anything from Step 3 not already covered by Tomorrow or PRs)

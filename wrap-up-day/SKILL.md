@@ -89,8 +89,7 @@ Filter to PRs created or updated on the target date. Match PRs to sessions via b
 Read context files that inform the Tomorrow section and provide narrative framing:
 
 - `~/.claude/projects/*/memory/MEMORY.md` — ongoing work context
-- Planning docs directories, if they exist
-- Any other memory files referenced from MEMORY.md
+- Any files or planning docs referenced from MEMORY.md
 
 Skim these for active workstreams, blockers, and planned next steps.
 
@@ -110,7 +109,7 @@ Using all collected data, generate a summary with these sections:
 - Insights from conversational sessions that didn't produce PRs
 
 ### Tomorrow
-- Suggested next steps from plans, open PRs, and session context
+- Suggested next steps from open PRs, session context, and memory
 
 ### Blocked
 - Anything deduced from sessions (or empty if none found)
@@ -126,7 +125,7 @@ Using all collected data, generate a summary with these sections:
 - **Non-PR work is still work**: Docs cleanup, investigations, learning conversations all get captured.
 - **Omit empty sections**: If there are no learnings or blockers, leave the section out entirely.
 
-**Notion page mentions:** Search Notion for task pages matching PR titles, branch names, or task IDs. Use `<mention-page url="..."/>` links where found; use plain text where not.
+**Notion page mentions:** Search Notion for task pages matching PR titles, branch names, or task IDs mentioned in sessions. Use `<mention-page url="..."/>` links where found; use plain text where not.
 
 ## Step 6 — Interactive Review
 
